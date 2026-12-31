@@ -38,7 +38,7 @@ underlying base imagery is derived from Google satellite imagery and remains sub
 
 ```bibtex
 @misc{wang2026loessscape,
-  author    = {Wang, Junjie and Jiang, Ping and Liu, Gang and Liu, Hanye},
+  author    = {Wang, Junjie and others},
   title     = {{LoessScape}: A Two-Region, Three-Resolution Land-Cover Dataset},
   year      = {2026},
   publisher = {Zenodo},
