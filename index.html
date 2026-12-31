@@ -26,6 +26,7 @@ h3{font-size:18px;margin:34px 0 8px}
 .bt{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 34px}
 .bt a{border:1px solid var(--blue);border-radius:4px;padding:9px 20px;text-decoration:none;font-size:16px}
 .bt a:first-child,.dl a{background:var(--blue);color:#fff}
+.eq{display:flex;flex-wrap:wrap;gap:14px 46px;align-items:center;background:var(--tint);border-left:3px solid var(--blue);padding:14px 20px;margin:0 0 14px;max-width:820px;overflow-x:auto}.eq math{font-size:19px}.v{font-family:"STIX Two Math","Cambria Math",Georgia,serif}
 .dl{margin:16px 0 0;max-width:none}.dl a{display:inline-block;border-radius:4px;padding:10px 22px;text-decoration:none;font-size:16px;font-weight:600}.dl a::before{content:"↓";margin-right:10px}.dl a:hover,.bt a:first-child:hover{background:#1f3d56}
 section{padding:46px 0 6px}
 p{margin:0 0 16px;max-width:820px}
@@ -236,7 +237,14 @@ for i in range(len(test)):
 iou = np.diag(m) / (m.sum(0) + m.sum(1) - np.diag(m))
 print(100 * iou.mean())</pre>
 <h3 id="wmqcode">Calculate WMQ</h3>
-<p>The whole-map version compares the two complete maps and gives the scores in <a href="#wmq">Step 6</a>. The tile version scores each tile on its own and needs no positions, so it also works for datasets of separate tiles. The scores of the two versions are not compared with each other. The program needs NumPy, SciPy, scikit-image and Pillow.</p>
+<p>WMQ compares a predicted map with the human labels of the entire region. It is calculated from five terms, each between 0 and 1:</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">W</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">Q</mi></mrow><mo>=</mo><mi>A</mi><mspace width="0.167em"></mspace><msqrt><mrow><mi>I</mi><mspace width="0.167em"></mspace><mi>C</mi></mrow></msqrt><mspace width="0.167em"></mspace><msqrt><mrow><mi>G</mi><mspace width="0.167em"></mspace><mi>P</mi></mrow></msqrt></mrow></semantics></math></div>
+<ul>
+<li><b>Pixels.</b> <i class="v">A</i> is the proportion of correct pixels, with larger weights in the interior of a patch than at its edge.</li>
+<li><b>Patches.</b> <i class="v">I</i> reflects whether a patch is broken apart, and <i class="v">C</i> whether one side of it is missing.</li>
+<li><b>Layout.</b> <i class="v">G</i> reflects whether the position of a class as a whole has shifted, and <i class="v">P</i> whether the class composition and the adjacency between classes have changed in each part of the map.</li>
+</ul>
+<p>When only separate tiles are available, the tile version is used, which leaves out <i class="v">G</i>. The scores of the two versions are not compared with each other. The program below calculates both and needs NumPy, SciPy, scikit-image and Pillow.</p>
 <pre>from wmq import wmq, wmq_tiles
 
 rows, cols = (t.iy.max() - t.iy) * px, (t.ix - t.ix.min()) * px
