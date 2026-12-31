@@ -25,7 +25,8 @@ h3{font-size:18px;margin:34px 0 8px}
 .au{color:var(--soft);margin:0 0 26px}
 .bt{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 34px}
 .bt a{border:1px solid var(--blue);border-radius:4px;padding:9px 20px;text-decoration:none;font-size:16px}
-.bt a:first-child{background:var(--blue);color:#fff}
+.bt a:first-child,.dl a{background:var(--blue);color:#fff}
+.dl{margin:16px 0 0;max-width:none}.dl a{display:inline-block;border-radius:4px;padding:10px 22px;text-decoration:none;font-size:16px;font-weight:600}.dl a::before{content:"↓";margin-right:10px}.dl a:hover,.bt a:first-child:hover{background:#1f3d56}
 section{padding:46px 0 6px}
 p{margin:0 0 16px;max-width:820px}
 figure{margin:22px 0}
@@ -156,7 +157,7 @@ details{margin:18px 0}summary{cursor:pointer;color:#2f5573;font-weight:600}
 <p>The Whole-Map Quality (WMQ) score combines pixels, patches and layout to assess how plausible a map is as a whole. Maps whose patches lose one side and maps whose patches shrink evenly receive different WMQ scores, even with equally many misclassified pixels.</p>
 <figure><a class="z" href="assets/fig11.jpg" target="_blank" rel="noopener"><img src="assets/fig11.jpg" alt="Error types measured by WMQ, with an example of each"></a><figcaption>Error types measured by WMQ. Left: predicted map of Region B (InternImage-B, A→B, 1.9 m) and its score. Right: a clear example of each error type.</figcaption></figure>
 <h3>WMQ of the 15 supervised methods</h3>
-<p>Under most conditions, the model with the highest mIoU was also among the leading models in WMQ, but not always. For B→A at 0.95 m and 1.9 m, DINOv3-L had the highest mIoU but was not among the leading models in WMQ. The two scores should be reported together.</p>
+<p>Under most conditions, the model with the highest mIoU was also among the leading models in WMQ, but not always. For B→A at 0.95 m and 1.9 m, DINOv3-L had the highest mIoU but was not among the leading models in WMQ. The two scores should be reported together. The program for calculating WMQ is given under <a href="#wmqcode">Calculate WMQ</a>.</p>
 <div class="sc"><a class="z" href="assets/table-wmq.png" target="_blank" rel="noopener"><img src="assets/table-wmq.png" alt="WMQ of the 15 supervised methods at three resolution levels and in two directions"></a></div>
 <p class="note">WMQ is the product of Pixels, Patches and Layout, each of which equals 1 when the map is identical to the labels, and is given as a percentage. In the figure above, the points lost are divided among the three by the logarithms of their factors. Bold: less than 1% lower (relative) than the best in the row. Sliding-window inference. Underlined: in bold in the mIoU table under “Comparing models”. †&nbsp;As in that table.</p></div>
 <div id="err"><h3>Where the errors are</h3>
@@ -212,7 +213,7 @@ class LoessScape(torch.utils.data.Dataset):
                 label[other != 255] = 255
         # image scaled to 0-1; add the normalisation that your pre-trained weights expect
         return torch.from_numpy(image).permute(2, 0, 1) / 255, torch.from_numpy(label).long()</pre>
-<p class="note"><a href="assets/loessscape.py" download>Download loessscape.py</a></p>
+<p class="dl"><a href="assets/loessscape.py" download>Download loessscape.py</a></p>
 <h3>Train in one region, test on the other</h3>
 <pre># "LoessScape" = the folder into which all archives were unpacked
 train = LoessScape("LoessScape", "A", "0.95", "train")
@@ -234,6 +235,25 @@ for i in range(len(test)):
     m += np.bincount(14 * label[k] + prediction[i][k].astype(np.int64), minlength=196).reshape(14, 14)
 iou = np.diag(m) / (m.sum(0) + m.sum(1) - np.diag(m))
 print(100 * iou.mean())</pre>
+<h3 id="wmqcode">Calculate WMQ</h3>
+<p>The whole-map version compares the two complete maps and gives the scores in <a href="#wmq">Step 6</a>. The tile version scores each tile on its own and needs no positions, so it also works for datasets of separate tiles. The scores of the two versions are not compared with each other. The program needs NumPy, SciPy, scikit-image and Pillow.</p>
+<pre>from wmq import wmq, wmq_tiles
+
+rows, cols = (t.iy.max() - t.iy) * px, (t.ix - t.ix.min()) * px
+truth = np.full_like(whole, 255)                            # human labels put together in the same way
+for i in range(len(test)):
+    truth[rows[i]:rows[i] + px, cols[i]:cols[i] + px] = test[i][1].numpy()
+
+# whole-map version
+result = wmq(truth, whole, tile=px, origin=(t.ix.min(), t.iy.max()))
+print(100 * result["WMQ"])
+
+# tile version: a list of (label, prediction)
+tiles = [(truth[r:r + px, c:c + px], whole[r:r + px, c:c + px]) for r, c in zip(rows, cols)]
+print(100 * wmq_tiles(tiles)["WMQ"])</pre>
+<p>From the command line, with one predicted file per tile, named like the label file and holding class codes:</p>
+<pre>python wmq.py --data LoessScape --region B --level 0.95 --pred my_predictions --version both</pre>
+<p class="dl"><a href="assets/wmq.py" download>Download wmq.py</a></p>
 <h3>What you can study</h3>
 <div class="sc"><table><thead><tr><th>Question</th><th>Data</th><th>Results to compare with</th></tr></thead><tbody>
 <tr><td>A new network or backbone</td><td>One level; A→B and B→A</td><td><a href="#bench">15 supervised methods</a></td></tr>
@@ -247,7 +267,8 @@ print(100 * iou.mean())</pre>
 </section>
 <section id="get"><h2>Download</h2>
 <p>The images, the labels and the tile tables are on Zenodo: <a href="https://doi.org/10.5281/zenodo.25781043">https://doi.org/10.5281/zenodo.25781043</a>. The images come as one archive per region and level, so you can download only the levels you need. The README there describes the files, the folder structure and the tile tables.</p>
-<p>LoessScape is released under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> licence. The underlying base imagery is derived from Google satellite imagery and remains subject to the <a href="https://www.google.com/help/terms_maps/">Google Maps / Google Earth Terms of Service</a>.</p>
+<p class="dl" style="margin:0 0 22px"><a href="https://doi.org/10.5281/zenodo.25781043">Download from Zenodo</a></p>
+<p>LoessScape is released under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> licence. The code (<code>loessscape.py</code> and <code>wmq.py</code>) is released under the same licence. The underlying base imagery is derived from Google satellite imagery and remains subject to the <a href="https://www.google.com/help/terms_maps/">Google Maps / Google Earth Terms of Service</a>.</p>
 </section>
 <section id="cite"><h2>Citation</h2>
 <p>To cite the dataset:</p>

@@ -25,13 +25,22 @@ test  = LoessScape("LoessScape", "B", "0.95", "test")   # the whole of Region B
 image, label = train[0]                                 # 3 x 512 x 512 in 0-1; 512 x 512 in 0..13, 255 = ignore
 ```
 
+3. [`assets/wmq.py`](assets/wmq.py) calculates WMQ from one predicted file per tile, named like the label file and
+   holding class codes. It gives the whole-map version and the tile version, whose scores are not compared with each
+   other:
+
+```
+python wmq.py --data LoessScape --region B --level 0.95 --pred my_predictions --version both
+```
+
 The homepage describes the file format, the division of the data, how to join predictions into a map, and the results of
 15 supervised and six domain-adaptation methods.
 
 ## Licence
 
 LoessScape is released under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) licence. The
-underlying base imagery is derived from Google satellite imagery and remains subject to the
+code (`loessscape.py` and `wmq.py`) is released under the same licence. The underlying base imagery is derived from
+Google satellite imagery and remains subject to the
 [Google Maps / Google Earth Terms of Service](https://www.google.com/help/terms_maps/).
 
 ## Citation
