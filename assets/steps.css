@@ -1,0 +1,37 @@
+#loessscape-six{container:lo-page/inline-size;padding:8px 0}
+#loessscape-six .lo-stage{--paper:#fff;--ink:#1d2730;--aux:#54636f;--line:#dae1e5;--blue:#2f5573;--tint:#f0f5f7;--mark:#bd620d;box-sizing:border-box;padding:clamp(10px,2.9cqi,22px);border:1px solid var(--line);border-top:2px solid var(--blue);color:var(--ink);background:var(--paper);text-align:left;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;position:relative}
+#loessscape-six .lo-stage *{box-sizing:border-box}
+#loessscape-six button{appearance:none;font-family:inherit;color:inherit;touch-action:manipulation;user-select:none;position:relative;display:flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+#loessscape-six button:focus-visible,#loessscape-six input:focus-visible{outline:2px solid var(--blue);outline-offset:3px;z-index:3}
+#loessscape-six button:disabled{opacity:.35;cursor:default}
+#loessscape-six .lo-steps{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding-bottom:25px}
+#loessscape-six .lo-steps button{gap:8px;color:var(--ink);font-size:clamp(11px,1.8cqi,17px);line-height:1.2;letter-spacing:-.01em;font-weight:600;white-space:nowrap;min-height:48px;padding:5px 0;border-bottom:3px solid #b9c6cf;transition:background .18s,color .18s,border-color .18s}
+#loessscape-six .lo-steps button[aria-current]{color:var(--blue);border-color:var(--blue);background:#e6eef4}
+#loessscape-six .lo-steps button:not([aria-current]):hover{background:var(--tint);color:var(--blue)}
+#loessscape-six .lo-steps button i{font-style:normal;display:inline-grid;place-items:center;height:25px;min-width:25px;border:1.5px solid var(--blue);color:var(--blue);border-radius:50%;font-weight:700;font-size:14px}
+#loessscape-six .lo-steps button[aria-current] i{color:#fff;background:var(--blue);border-color:var(--blue)}
+#loessscape-six .lo-steps button.lo-revisit,#loessscape-six .lo-steps button.lo-revisit i{color:var(--mark);border-color:var(--mark)}
+#loessscape-six #lo-back{display:block;position:absolute;bottom:0;left:0;pointer-events:none;color:var(--mark);overflow:visible}
+#loessscape-six .lo-frame{position:relative;width:100%;overflow:hidden;border-radius:4px;background:#f4f4f1}
+#loessscape-six #lo-film{width:100%;display:block;height:auto;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#loessscape-six #lo-film:active{cursor:grabbing}
+#loessscape-six #lo-focus{position:absolute;inset:0;pointer-events:none}
+#loessscape-six #lo-focus[hidden]{display:none}
+#loessscape-six #lo-focus>*{position:absolute;pointer-events:auto;touch-action:none;cursor:crosshair;background:transparent;margin:0;border:0;padding:0}
+#loessscape-six #lo-focus button:active{cursor:grabbing}
+#loessscape-six #lo-focus #lo-divider{appearance:none;-webkit-appearance:none;cursor:ew-resize;border-radius:0}
+#loessscape-six #lo-divider::-webkit-slider-runnable-track{height:100%;background:transparent;border:0}
+#loessscape-six #lo-divider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:1px;height:100%;background:transparent;border:0;box-shadow:none}
+#loessscape-six #lo-divider::-moz-range-track,#loessscape-six #lo-divider::-moz-range-progress,#loessscape-six #lo-divider::-moz-range-thumb{background:transparent;border:0;box-shadow:none}
+#loessscape-six #lo-focus>*:focus-visible{outline:2px solid #255d78;outline-offset:3px}
+#loessscape-six #lo-pending{position:absolute;inset:0;display:grid;place-content:center;color:#2f5573;font:600 24px/1.3 Georgia,serif;background:#f4f4f1}
+#loessscape-six #lo-pending[hidden]{display:none}
+#loessscape-six .lo-line{min-height:51px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 8px}
+#loessscape-six h3{display:block;font:500 clamp(14px,2.4cqi,17px)/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.013em;color:var(--ink);margin:0}
+@container lo-page (max-width:595px){
+ #loessscape-six .lo-steps button{flex-direction:column;min-height:62px;justify-content:flex-start;letter-spacing:-.03em;font-size:clamp(11px,2.7cqi,15px);padding:5px 0 6px;gap:5px;white-space:normal;text-align:center}
+ #loessscape-six .lo-steps{gap:1px}
+ #loessscape-six .lo-line{min-height:66px}
+}
+@media(pointer:coarse){#loessscape-six .lo-steps button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){#loessscape-six .lo-steps button{transition:none}}

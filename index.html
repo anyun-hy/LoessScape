@@ -5,19 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LoessScape: A Two-Region, Three-Resolution Land-Cover Dataset</title>
 <meta name="description" content="LoessScape is a land-use and land-cover dataset of two fully labelled regions at three resolution levels, for training segmentation models and testing complete maps of unseen regions.">
+<link rel="stylesheet" href="assets/steps.css">
+<script>document.documentElement.className="js"</script>
 <style>
 :root{--ink:#1d2730;--soft:#55636e;--line:#d6dde2;--blue:#2f5573;--tint:#f4f7f9}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;color:var(--ink);background:#fff;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--blue)}
 img{max-width:100%;height:auto;display:block}
 .w{max-width:1040px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:2}
-nav .w{display:flex;gap:22px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
-nav a{color:var(--soft);text-decoration:none;font-size:15px}
-nav a:first-child{color:var(--ink);font-weight:600;margin-right:auto}
-nav a:hover{color:var(--blue)}
+body>nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #b9c6cf;z-index:2}
+body>nav .w{display:flex;gap:6px;align-items:stretch;height:60px;overflow-x:auto;white-space:nowrap}
+body>nav a{color:var(--ink);text-decoration:none;font-size:18px;font-weight:600;display:flex;align-items:center;padding:3px 16px 0;border-bottom:4px solid transparent}
+body>nav a:first-child{font-size:21px;font-weight:700;margin-right:auto;margin-left:-16px}
+body>nav a:hover{color:var(--blue);background:var(--tint)}
 header{padding:56px 0 8px}
 h1{font:600 38px/1.25 Georgia,"Times New Roman",serif;margin:0 0 18px;max-width:900px;text-wrap:balance}
 h2{font:600 27px/1.3 Georgia,"Times New Roman",serif;margin:0 0 14px}
@@ -62,32 +64,102 @@ details{margin:18px 0}summary{cursor:pointer;color:#2f5573;font-weight:600}
 .st h3{margin-top:34px}
 @media(max-width:800px){.sh{grid-template-columns:1fr;gap:16px}.pn{max-width:100%;max-height:none;width:100%}}
 #use{border-top:2px solid #2f5573;padding-top:26px;margin-top:64px}
+.js [data-view],.js .tab{display:none}.js [data-view].on,.js .tab.on{display:block}
+body>nav a[aria-current]{color:var(--blue);border-bottom-color:var(--blue)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:16px;margin:26px 0 22px}
+.tabs a{border:1px solid var(--line);border-radius:18px;padding:6px 16px;font-size:15.5px;text-decoration:none;color:var(--ink)}.tabs a:hover{border-color:var(--blue)}.tabs a[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
+.js .tab>h3:first-child{margin-top:0}
+.js .pn{display:none}.js .sh{display:block}.js .chosen .facts{display:none}
+@media(max-width:600px){body>nav .w{gap:0;justify-content:space-between;padding:0 6px}body>nav a{font-size:14px;padding:3px 5px 0}body>nav a:first-child{font-size:15px;margin:0}}
+@media(max-width:600px){.tabs a{font-size:14px;padding:5px 11px}}
+.pg{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin:44px 0 0;padding-top:20px;max-width:none}.pg a{text-decoration:none;font-weight:600;border:1px solid var(--blue);border-radius:4px;padding:9px 18px}.pg a:last-child{background:var(--blue);color:#fff}
+.js section.on{padding-top:34px}.js section.st.on{padding-top:14px}.pg a:last-child{margin-left:auto}.js .sh,.js #use{border-top:0;margin-top:0}.js .sh{padding-top:0}
 </style>
 </head>
 <body>
-<nav><div class="w"><a href="#top">LoessScape</a><a href="#s1">1 Regions</a><a href="#s2">2 Labels</a><a href="#s3">3 Training</a><a href="#s4">4 Seams</a><a href="#s5">5 Whole map</a><a href="#s6">6 Judging</a><a href="#use">Use</a><a href="#get">Download</a><a href="#cite">Citation</a></div></nav>
-<header id="top"><div class="w">
+<nav aria-label="Pages"><div class="w"><a href="#home">LoessScape</a><a href="#route">Six steps</a><a href="#use">Use</a><a href="#get">Download</a><a href="#cite">Citation</a></div></nav>
+<header id="top" data-view="home"><div class="w">
 <h1>LoessScape: A Two-Region, Three-Resolution Land-Cover Dataset Linking Model Training to Complete Maps of Unseen Regions</h1>
 <p class="au">Junjie Wang, Ping Jiang, Gang Liu, Quan Wang, Hanye Liu, Lihui Xu, Sijun Liu, Xin Lei</p>
 <div class="bt"><a href="https://doi.org/10.5281/zenodo.25781043">Download the dataset</a><!-- <a href="PREPRINT-LINK">Read the paper</a> --><a href="#use">Use it in your model</a><a href="https://github.com/anyun-hy/LoessScape">GitHub</a><a href="#cite">Cite</a></div>
 <p>Remote sensing segmentation models are often applied to unseen regions not used in training, possibly at a different image resolution. However, the annotation workload and limited reference data restrict many datasets to small, scattered images, and predictions on them cannot be assembled into complete maps. LoessScape is a dataset of two fully labelled regions of loess hills and gullies, one large and one small, each serving as the unseen region for the other. Predictions on image tiles can be reassembled by position into a map of the entire region and compared with the labels.</p>
-<figure><a class="z" href="assets/fig03.jpg" target="_blank" rel="noopener"><img src="assets/fig03.jpg" alt="Human labels of Region A and Region B"></a><figcaption>Human labels of the two complete regions. Arrows: directions of training and testing. Both regions are at the same scale; Region B is moved to the right.</figcaption></figure>
-<div class="facts"><div><b>2</b><span>complete regions, fully labelled: about 2,085 and 521 km²</span></div><div><b>3</b><span>resolution levels (0.475, 0.95 and 1.9 m), each labelled separately by hand</span></div><div><b>14</b><span>land-use and land-cover classes</span></div><div><b>34,472</b><span>image–label pairs, all three levels together</span></div></div>
 </div></header>
 <main class="w">
-<section id="route"><h2>From data to map</h2>
-<p>A model is trained in one region and applied to the other, in both directions. The result is a complete map of an unseen region, which is compared with the human labels. This page follows the six steps in the figure; click a step to go to it. The other figures open at full size when clicked.</p>
-<figure><div class="path"><img class="p" src="assets/fig01.jpg" alt="The workflow from data to map in six panels"><a href="#s1" aria-label="Step 1: Two complete regions, same period" style="left:0.60%;top:1.26%;width:26.20%;height:44.67%"></a><a href="#s2" aria-label="Step 2: Labelled by hand at three levels, then cut into tiles" style="left:28.52%;top:1.26%;width:41.63%;height:44.67%"></a><a href="#s3" aria-label="Step 3: Train in one region, apply to the other" style="left:71.88%;top:1.26%;width:27.52%;height:44.67%"></a><a href="#s4" aria-label="Step 4: Seams at tile edges, removed by a sliding window" style="left:60.70%;top:54.07%;width:38.70%;height:44.67%"></a><a href="#s5" aria-label="Step 5: Restore the whole map" style="left:32.51%;top:54.07%;width:26.47%;height:44.67%"></a><a href="#s6" aria-label="Step 6: Judge the whole map" style="left:0.60%;top:54.07%;width:30.18%;height:44.67%"></a></div><figcaption>The tile grid in (2) is drawn coarser than the real one. Purple in (4): seams between tiles. Maps in (4)–(6): InternImage-B trained on Region A, applied to Region B at 0.95 m.</figcaption></figure>
+<section id="route" data-view="home"><h2>From data to map</h2>
+<p>A model is trained in one region and applied to the other, in both directions. The result is a complete map of an unseen region, which is compared with the human labels. Choose one of the six steps to see its details and results below.</p>
+<div id="loessscape-six">
+<section class="lo-stage" aria-label="LoessScape · From data to map">
+  <div class="lo-steps" role="group" aria-label="Six steps">
+    <button type="button" aria-current="step"><i>1</i>Regions</button>
+    <button type="button"><i>2</i>Labels</button>
+    <button type="button"><i>3</i>Training</button>
+    <button type="button"><i>4</i>Seams</button>
+    <button type="button"><i>5</i>Whole map</button>
+    <button type="button"><i>6</i>Judging</button>
+    <svg id="lo-back" width="100%" height="26" aria-hidden="true"></svg>
+  </div>
+  <div class="lo-frame">
+    <svg id="lo-film" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" viewBox="0 0 720 332" role="img" aria-label="Two complete regions, observed in the same period">
+      <defs>
+        <image id="lo-src1" width="503" height="357" href="assets/step1.png"/>
+        <image id="lo-src2" width="805" height="357" href="assets/step2.png"/>
+        <image id="lo-src6" width="581" height="357" href="assets/step6.png"/>
+        <path id="lo-oa" d="M183.3,0.3L186.8,0.3L189.8,2.3L190.3,6.8L194.3,11.8L205.8,13.3L210,16L213.8,23.3L214.3,36.8L222.8,45.3L226,56L228.3,57.8L234.8,59.3L244,65L247.8,73.3L247,78L242.8,81.8L237.5,84L241.8,93.3L241,103L243.3,111.8L248,116L250.8,122.3L250.8,126.8L248.5,133L255.8,140.3L257.8,148.8L253.8,154.8L247.3,155.8L245.8,154.3L244.3,155.8L247.5,159.5L259,164L263.8,172.3L262,178L259.8,179.8L255.5,180.5L254.3,182.3L249.5,203L250.3,210.8L254.3,214.8L269,215L274.8,217.3L277.8,220.3L280,226L279.8,232.8L277.8,237.8L271.3,244.3L275.8,253.3L274.8,260.8L269.8,265.8L261,266L256.8,269.8L249.3,269.8L245,267L244,260L245.8,254.3L242,248.5L240,249L237.8,252.8L234,254L231,253L227.8,249.3L225.5,249.5L221.8,254.8L214.3,255.3L211,257L200.8,267.8L195,268L190,266L186.5,256.5L174.3,258.8L161,251L155.3,252.3L151.8,254.8L147.3,254.8L133,247L116,234.5L95.8,246.8L86.3,246.8L82.3,240.8L82.3,232.3L94.3,205.3L97.8,201.8L97,198L91.8,194.3L86.3,193.3L60.8,206.8L53.3,208.8L49.3,206.8L47.8,201.3L44,197.5L41.8,203.8L38,208L34.8,209.8L31.3,209.8L26.3,206.8L23.3,201.8L21.8,189.3L18.3,183.8L16,175L17.3,165.3L9.3,163.8L0.5,155L1.3,145.3L3,142L17.8,140.8L21.8,135.8L22.8,129.8L22.8,123.3L20.8,120.3L17,118L14.3,112.8L14,96L15.8,92.8L16,89L12,70L12.3,48.3L15,42L17.5,40L17.3,34.3L19.5,31.5L27,29L36,30L41.3,25.3L45.8,25.3L57,32L64,45L71,50.5L75.8,43.8L78,35L84,29L89.3,26.3L97.8,25.3L102,30L105.8,30.8L114.3,22.3L124.8,21.3L129.8,25.3L132,33L135.8,34.8L141,32L143.8,28.8L144.3,20.3L148,13L157.3,8.3L175.8,3.8Z"/>
+        <path id="lo-ob" d="M8.3,0.3L16,2L26.3,12.8L33.3,9.3L45.8,6.8L47.3,5.3L61.8,4.3L64.8,7.3L66.3,13.8L69,14.5L73.3,11.3L76.8,11.3L82,17L91.3,21.8L101.8,23.3L110.8,29.3L119.8,40.3L119.8,45.8L115.8,52.8L110,56.5L105.5,56.5L108.8,64.3L109.8,78.3L118.8,91.3L119,97L117,103L112,109L108.3,111.3L108.8,119.8L105,124L103,130L103.8,142.8L99.8,154.8L95.8,159.8L64.8,165.8L53.3,165.8L51,164L48.8,158.3L39,156L31.3,144.8L32,132L40.3,128.3L38,127L35.3,120.8L35,117L37,111L31.3,103.8L27.3,89.8L27.8,78.3L23,69L23.3,63.3L28.8,56.3L26.3,55.3L19,59L14,56L12,51L13,44L11.8,38.3L5,32L1.3,24.8L0,19L0.3,10.3L5,2Z"/>
+        <path id="lo-oal" d="M153.3,0.3L160,1L161.3,5.8L164.3,9.8L177,12L180.8,19.3L180,26L181.3,30.8L187.8,37.3L191,47L195.8,48.3L206,54L208.8,60.3L207.8,66.8L201.5,70.5L204,77L203.3,86.8L205.8,94.3L209,97L211.8,102.3L211.8,107.8L210.3,111.8L216.8,119.3L217.8,124.8L215,130L207.5,132L209.3,134.8L219,138L222.8,144.3L221,151L215.3,153.3L211,169L211.3,177.8L214.3,180.8L227,181L230.8,182.3L234,185L237,192L234.8,200.8L229.3,206.3L232.8,212.3L232.8,218.8L226.8,224.8L220,224.5L216.8,227.8L210.3,227.8L206.3,224.8L205.5,219L207.5,215L204.8,210.3L202,211L199,214L195.3,213.8L191.8,210.3L186.3,215.3L178,217L169.8,225.8L162.3,225.8L159.3,222.8L157.5,216.5L145.3,217.8L136,212L128.8,214.8L124.3,214.8L113,209L98,198.5L83,206L79.8,208.8L73.3,208.8L69.3,202.8L69.3,195.3L79.3,173.3L82.5,170L81,166L72.3,163.3L46,176.5L42,175L39,168L36.5,167.5L33,175L29.8,176.8L25.3,176.8L21.3,173.8L19.3,169.8L17.8,159.3L14.3,152.8L13,147L14.3,139.3L7.3,137.8L0.3,130.8L0,126L2,120L5.3,118.3L14.8,118.8L17.8,114.8L18.8,109.8L18.8,103.3L14.3,99.8L11.3,93.8L11,82L13,74L9,55L9.3,44.3L11.3,37.3L14.5,34L14.3,28.3L16,26L23,24L30.8,24.8L34.3,21.3L39.8,21.3L48.8,27.3L56,40L59.8,41.8L63.8,36.8L66,28L69,25L76.3,21.3L80.8,20.3L83.8,21.3L86.3,24.8L89,25.5L96.3,18.3L104.8,17.3L109,20L112,28L114.8,28.8L120.8,24.8L121.3,17.3L124,11L133.3,6.3Z"/>
+        <path id="lo-obp" d="M13.3,0.3L20,0L26,2L46.3,22.8L48.8,22.8L58.3,16.3L72.3,11.3L81.8,11.8L84,9L87,8L109.8,7.3L114.8,13.3L115,21L116.3,23.8L123,25.5L128.3,20.3L137.8,20.3L146.3,30.8L149.8,31.3L163.3,38.8L173,39L181.8,41.3L196,51L211.8,70.3L212.8,74.3L211.8,80.8L205,92L196.8,97.8L189,98L187,100L192.8,114.3L194,126L193,132L195.3,140.8L206.8,155.3L210.8,163.3L211.8,170.8L207.8,180.8L204,186L192.5,196.5L192.8,211.8L190,217L186,220L182,230L181.3,242.8L183,247L182.8,255.8L176.8,273.8L174,279L169.8,282.8L161.8,285.8L129,290L113.8,293.8L94.3,293.8L89.3,287.8L88,281L85.8,279.3L74.3,277.8L70,276L55.3,254.8L55,241L57,236L61.3,232.3L72.8,229.8L73.8,228.3L68,224L64.3,215.8L64,204L66.8,198.8L66.8,194.3L61,190L56.3,182.8L55.8,177.3L49,157L50.8,140.3L42.3,124.8L41,120L42.3,111.3L46,105L56.5,101L46.3,95.3L37.8,101.8L29.3,101.8L23.3,95.8L22,82L23.8,76.3L20.8,65.3L17.8,61.3L11,57L6,50L3.3,44.8L0,30L0.3,18.3L8,5Z"/>
+        <path id="lo-obt" d="M13.3,0.3L20,0L26,2L46.3,22.8L48.8,22.8L58.3,16.3L72.3,11.3L81.8,11.8L84,9L87,8L109.8,7.3L114.8,13.3L115,21L116.3,23.8L123.8,25.8L129.3,20.3L137.8,20.3L146.3,30.8L149.8,31.3L163.3,38.8L173,39L181.8,41.3L196,51L211.8,70.3L213,75L211.8,81.8L204.8,92.8L196.8,97.8L189,98L187,100L192.8,113.3L194,126L193,131L195.3,140.8L206.8,155.3L210.8,163.3L211.8,171.8L204,186L192.3,197.3L192.8,212.8L191,216L186,220L182,231L182,242L183.8,246.3L183.8,253.8L177.8,271.8L174,279L169.8,282.8L161.8,285.8L129,290L114.8,293.8L94.3,293.8L89.3,287.8L88.8,282.3L87,280L71.3,276.8L57.3,257.8L56,254L57,236L61.3,232.3L69.8,230.8L73.5,229.5L73.8,228.3L67.3,222.8L64.3,215.8L64,204L66.8,198.8L66.8,194.3L61,190L57.3,183.8L49.3,157.8L50.8,139.3L42.3,123.8L41,119L42.3,111.3L46,105L56.5,101L46.3,95.3L37.8,101.8L30.3,101.8L23.3,94.8L22,83L23.8,76.3L20.8,65.3L19,62L11,57L4.3,46.8L0,29L1.3,16.3L8,5Z"/>
+        <clipPath id="lo-ma"><use href="#lo-oa"/></clipPath>
+        <clipPath id="lo-mb"><use href="#lo-ob"/></clipPath>
+        <clipPath id="lo-mal"><use href="#lo-oal"/></clipPath>
+        <clipPath id="lo-mbp"><use href="#lo-obp"/></clipPath>
+        <clipPath id="lo-mbt"><use href="#lo-obt"/></clipPath>
+        <image id="lo-s4t" width="291" height="290" href="assets/seams-tile.webp"/>
+        <image id="lo-s4w" width="291" height="290" href="assets/seams-window.webp"/>
+        <g id="lo-a" clip-path="url(#lo-ma)"><use href="#lo-src1" x="-18" y="-58"/></g>
+        <g id="lo-b" clip-path="url(#lo-mb)"><use href="#lo-src1" x="-365" y="-110"/></g>
+        <g id="lo-al" clip-path="url(#lo-mal)"><image x="-0.623" y="-0.686" width="237.747" height="229.756" preserveAspectRatio="none" href="assets/map-a-labels.webp"/><use href="#lo-oal" fill="none" stroke="#3f4a50" stroke-width="1"/></g>
+        <g id="lo-bp" clip-path="url(#lo-mbp)"><image x="0.972" y="-2.165" width="215.248" height="299.659" preserveAspectRatio="none" href="assets/map-b-prediction.webp"/><use href="#lo-obp" fill="none" stroke="#3f4a50" stroke-width="1"/></g>
+        <g id="lo-bt" clip-path="url(#lo-mbt)"><image x="0.972" y="-2.165" width="215.248" height="299.659" preserveAspectRatio="none" href="assets/map-b-labels.webp"/><use href="#lo-obt" fill="none" stroke="#3f4a50" stroke-width="1"/></g>
+        <pattern id="lo-dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".84" fill="#536c70" opacity=".22"/></pattern>
+        <linearGradient id="lo-sheen"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".36"/></linearGradient>
+        <linearGradient id="lo-coast" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f8f4"/><stop offset="1" stop-color="#eef2ee"/></linearGradient>
+      </defs>
+      <defs id="lo-clips"></defs>
+      <rect width="100%" height="100%" fill="url(#lo-coast)"/>
+      <rect width="100%" height="100%" fill="url(#lo-dots)" opacity=".64"/>
+      <path id="lo-brackets" d="M28 13H13V28" stroke="#8b9c9a" stroke-width="1.1" fill="none"/>
+      <g id="lo-frame-art"></g>
+    </svg>
+    <div id="lo-focus" role="group" aria-label="Compare the same location in Region B" hidden>
+      <button type="button" id="lo-select-p" aria-label="Choose a location on the prediction. Move with the arrow keys or press Enter for another location."></button>
+      <input id="lo-divider" type="range" min="0" max="100" step="1" value="50" aria-label="Reveal the prediction on the left or the human labels on the right">
+      <button type="button" id="lo-select-t" aria-label="Choose a location on the human labels. Move with the arrow keys or press Enter for another location."></button>
+    </div>
+    <div id="lo-pending" aria-live="polite">LoessScape</div>
+  </div>
+  <div class="lo-line"><h3 aria-live="polite" id="lo-heading">Two complete regions, imaged in the same period</h3></div>
 </section>
-<section id="s1" class="st"><div class="sh"><div><span class="no">Step 1</span><h2>Two complete regions, same period</h2>
+</div>
+<noscript><a class="z" href="assets/fig01.jpg" target="_blank" rel="noopener"><img src="assets/fig01.jpg" alt="The workflow from data to map in six panels"></a></noscript>
+<p class="note">The tile grid is drawn coarser than the real one. Purple in step 4: seams between tiles. Maps in steps 4–6: InternImage-B trained on Region A, applied to Region B at 0.95 m.</p>
+<div class="facts"><div><b>2</b><span>complete regions, fully labelled: about 2,085 and 521 km²</span></div><div><b>3</b><span>resolution levels (0.475, 0.95 and 1.9 m), each labelled separately by hand</span></div><div><b>14</b><span>land-use and land-cover classes</span></div><div><b>34,472</b><span>image–label pairs, all three levels together</span></div></div>
+</section>
+<section id="s1" class="st" data-view="s1"><div class="sh"><div><span class="no">Step 1</span><h2>Two complete regions, same period</h2>
 <p>The form of hills and valleys and the course of rivers and roads are fully visible only when a complete region is in view. LoessScape therefore covers two complete, adjacent regions. They were imaged in the same period and share the same terrain type, and each can serve as the unseen region for the other.</p></div><img class="pn" src="assets/step1.png" alt="Panel 1 of the workflow figure"></div>
+<div class="tab" id="regions" data-t="The two regions">
+<figure><a class="z" href="assets/fig03.jpg" target="_blank" rel="noopener"><img src="assets/fig03.jpg" alt="Human labels of Region A and Region B"></a><figcaption>Human labels of the two complete regions. Arrows: directions of training and testing. Both regions are at the same scale; Region B is moved to the right.</figcaption></figure>
+</div>
+<div class="tab" id="extent" data-t="Extent and pixel size">
 <p>Fine pixels and contiguous labels over a large extent are often difficult to combine. LoessScape combines them in the two regions and has the largest contiguous labelled area among the datasets in the figure whose labels were drawn specifically for them.</p>
 <figure class="m"><a class="z" href="assets/fig02.jpg" target="_blank" rel="noopener"><img src="assets/fig02.jpg" alt="Contiguous labelled area and label pixel size of land-cover datasets"></a><figcaption>Largest contiguous, fully labelled area and label pixel size of land-cover datasets. LoessScape: both regions, with the strip that they share counted once.</figcaption></figure>
+</div>
 </section>
-<section id="s2" class="st"><div class="sh"><div><span class="no">Step 2</span><h2>Labelled by hand at three levels, then cut into tiles</h2>
+<section id="s2" class="st" data-view="s2"><div class="sh"><div><span class="no">Step 2</span><h2>Labelled by hand at three levels, then cut into tiles</h2>
 <p>What can be discerned in an image depends on its resolution, so the labels for one resolution cannot be obtained by rescaling those for another. Human annotators therefore labelled the same area separately at the three resolution levels, each from its own imagery. Roads are the only exception: the three levels share one set of road labels.</p></div><img class="pn" src="assets/step2.png" alt="Panel 2 of the workflow figure"></div>
 <p>After annotation, the labels were manually checked and revised as a whole. The strip shared by the two regions was labelled twice, once with each region, and the two sets of labels agree on 82.9–88.4% of its pixels, depending on the level.</p>
-<h3 id="classes">14 classes</h3>
+<div class="tab" id="classes" data-t="14 classes">
+<h3>14 classes</h3>
 <div class="sc"><table><thead><tr><th>Major class</th><th>Class</th><th class="n">Code</th><th>Definition</th></tr></thead><tbody>
 <tr class=g><td>Cropland</td><td><i style="background:#7fd0e4"></i>Irrigated Cropland</td><td class=n>12</td><td>Cropland that can be irrigated, with a water source and irrigation facilities.</td></tr>
 <tr><td></td><td><i style="background:#edd381"></i>Dry Cropland</td><td class=n>13</td><td>Cropland without irrigation facilities, relying on rainfall.</td></tr>
@@ -104,78 +176,99 @@ details{margin:18px 0}summary{cursor:pointer;color:#2f5573;font-weight:600}
 <tr><td></td><td><i style="background:#7b736c"></i>Other Transport</td><td class=n>62</td><td>Public roads and railways (11–22 m wide).</td></tr>
 <tr class=g><td>Water</td><td><i style="background:#288cf0"></i>Water Bodies</td><td class=n>71</td><td>Rivers, lakes, reservoirs and ponds.</td></tr>
 </tbody></table></div>
-<p style="margin-top:22px">Dry Cropland, Other Grassland, Arbor Forest and Shrubland together account for 85–91% of the area in both regions at all three levels, whereas the smallest of the other ten classes accounts for less than 0.1%. This long tail reflects the actual class proportions of complete regions.</p>
-<details><summary>Show the share of each class</summary>
+</div>
+<div class="tab" id="shares" data-t="Class shares">
+<p>Dry Cropland, Other Grassland, Arbor Forest and Shrubland together account for 85–91% of the area in both regions at all three levels, whereas the smallest of the other ten classes accounts for less than 0.1%. This long tail reflects the actual class proportions of complete regions.</p>
 <figure class="m"><a class="z" href="assets/fig05.jpg" target="_blank" rel="noopener"><img src="assets/fig05.jpg" alt="Share of each class in the two regions"></a><figcaption>Share of each class in the whole region (bars) and in the 494 m window around its own pixels (squares, mean). Bars and squares are at 0.95 m; whiskers reach the values at the other two levels. The share axis is not uniform.</figcaption></figure>
-</details>
+</div>
+<div class="tab" id="tiles" data-t="Tiles">
 <h3>Tiles</h3>
 <p>The images and labels are cut into tiles that do not overlap. The same tile covers the same ground at all three levels, and the tiles can be joined into the complete region again.</p>
 <div class="sc"><a class="z" href="assets/table-overview.png" target="_blank" rel="noopener"><img src="assets/table-overview.png" alt="Overview of the dataset: tiles, training and validation split, labelled area and storage for each region and level"></a></div>
-<p class="note">The validation tiles are the same at all three levels. The two regions share a strip of about 82.6 km²; each region keeps its own labels in it, and the scores below leave it out.</p>
+<p class="note">The validation tiles are the same at all three levels. The two regions share a strip of about 82.6 km²; each region keeps its own labels in it, and the scores on this site leave it out.</p>
+</div>
 </section>
-<section id="s3" class="st"><div class="sh"><div><span class="no">Step 3</span><h2>Train in one region, apply to the other</h2>
+<section id="s3" class="st" data-view="s3"><div class="sh"><div><span class="no">Step 3</span><h2>Train in one region, apply to the other</h2>
 <p>In practical applications, the task is often to map an unseen region from which no training data were drawn, and the resolution of the imagery may also differ from that used in training, or some resolutions may be missing. This step looks first at the change of region and then at the change of resolution.</p></div><img class="pn" src="assets/step3.png" alt="Panel 3 of the workflow figure"></div>
+<div class="tab" id="division" data-t="Division of the data">
 <h3>Division of the data</h3>
 <p>One region is used for training and the whole of the other region for testing, in both directions (A→B and B→A). Within the training region, 15% of the tiles are set aside for validation.</p>
 <figure><a class="z" href="assets/fig04.jpg" target="_blank" rel="noopener"><img src="assets/fig04.jpg" alt="How the data are divided into training, validation and test tiles, and how tiles at the edge of a region are handled"></a><figcaption>How the data are divided. (a) and (b) are schematic; the numbers in brackets in (b) follow the area share of each class and are not tile counts. (c) shows a real tile; inside the white dashed line there is an image but no label.</figcaption></figure>
-<div id="bench"><h3>Comparing models</h3>
+</div>
+<div class="tab" id="bench" data-t="Comparing models">
+<h3>Comparing models</h3>
 <p>We compared 15 supervised methods under six conditions: three resolution levels and two directions. The newer backbones retained their general advantage across regions and resolution levels, but which model led depended on the direction. At 0.95 m and 1.9 m, DINOv3-L was the only leading model for B→A and was not among the leading models for A→B.</p>
 <div class="sc"><a class="z" href="assets/table-miou.png" target="_blank" rel="noopener"><img src="assets/table-miou.png" alt="Whole-region mIoU of the 15 supervised methods at three resolution levels and in two directions"></a></div>
 <p class="note">Whole-region mean intersection over union (mIoU, %). A→B: trained on Region A, tested on Region B; B→A: the reverse. Sliding-window inference. Bold: within 0.70 points of the best in the row, the seed-variation threshold. †&nbsp;Mask2Former did not learn the task in this setting.</p>
 <details><summary>Training settings shared by all methods</summary>
 <p class="note">Whole tiles as input; batch of 8 tiles; horizontal and vertical flips and colour jitter, no rescaling; at most 100 epochs, stopped after 30 epochs without a better validation mIoU; weights selected by mIoU on the validation tiles of the training region; cross-entropy weighted by class frequency, except for Mask2Former. Each method uses its own pre-trained weights and was trained once per setting, apart from the repeated runs used to estimate seed variation. No ensembling, post-processing or test-time augmentation.</p>
-</details></div>
-<div id="cross"><h3>Performance gap in the unseen region</h3>
+</details>
+</div>
+<div class="tab" id="cross" data-t="Performance gap">
+<h3>Performance gap in the unseen region</h3>
 <p>Models trained on the larger Region A scored only about 3 percentage points lower in mIoU on Region B than models trained on Region B itself. In the reverse direction, the difference was 11–14 percentage points (medians of the 15 methods, per-tile inference). Region A has about four times as much training data as Region B, so the gap reflects both the difference in region and the difference in the amount of data.</p>
 <figure><a class="z" href="assets/fig09.jpg" target="_blank" rel="noopener"><img src="assets/fig09.jpg" alt="Performance gap under cross-region transfer for each class"></a><figcaption>Performance gap under cross-region transfer. Left: ratio of class shares between the two regions. Right: validation IoU of the model trained on the tested region minus whole-region IoU of the model from the other region, median of 15 methods, per-tile inference.</figcaption></figure>
-<h3 id="uda">Domain adaptation</h3>
+</div>
+<div class="tab" id="uda" data-t="Domain adaptation">
+<h3>Domain adaptation</h3>
 <p>Domain adaptation also uses the unlabelled images of the unseen region in training, with the aim of narrowing this gap. Whether domain adaptation is effective depends on the direction in which it is applied. For A→B, none of the six methods scored higher than a model trained only on the training region (Source-only). For B→A, DACS and CBST improved on it, whereas the other four were not distinguishable from it within seed variation (whole-region mIoU).</p>
-<details><summary>Show the scores of the six methods</summary>
 <div class="sc"><a class="z" href="assets/table-uda.png" target="_blank" rel="noopener"><img src="assets/table-uda.png" alt="Per-class IoU and mIoU of six domain-adaptation methods in two directions"></a></div>
 <p class="note">IoU and mIoU (%) at 0.95 m. All models use the same network (MiT-B5 encoder, DAFormer decoder); sliding-window inference. The six methods also use all images of the tested region in training, including those scored here, without labels. Target-supervised: trained on labels of the tested region. Bold: highest among the seven models without labels of the tested region; it does not imply a difference beyond seed variation.</p>
-</details></div>
-<div id="res"><h3>When the resolution changes</h3>
+</div>
+<div class="tab" id="res" data-t="Resolution change">
+<h3>When the resolution changes</h3>
 <p>Each level of LoessScape has its own labels on the same ground, so the effects of resolution changes on models can be tested directly. When the resolution changes, the scores of models mostly drop, even when the imagery becomes finer. Models trained at 1.9 m and applied at 0.475 m scored on average about 24 percentage points lower in mIoU than models trained at 0.475 m.</p>
 <figure class="m"><a class="z" href="assets/fig07.jpg" target="_blank" rel="noopener"><img src="assets/fig07.jpg" alt="Models trained at one level and tested at another"></a><figcaption>Models trained at one level and tested at another (A→B, sliding-window inference). Images are not rescaled. Each level is scored against its own labels, so scores are compared within a panel only. †&nbsp;Mask2Former did not learn the task when trained on the 1.9 m tiles of Region A.</figcaption></figure>
+</div>
+<div class="tab" id="missing" data-t="Missing levels">
 <h3>Three levels in one network, with levels missing</h3>
 <p>The tiles of the same ground at the three levels were fed into one network at the same time, and one or two levels were then taken away at test time. When only the coarsest level was left and was used to fill the other two, the mean mIoU over the three levels of models trained with all levels always present dropped from about 45% to about 35%. Models trained with levels randomly missing reached about 40% on exactly the same imagery. About half of the drop was thus recovered through training alone.</p>
 <figure><a class="z" href="assets/fig08.jpg" target="_blank" rel="noopener"><img src="assets/fig08.jpg" alt="Images of the same ground at three levels fed into one network, and how a missing level is handled"></a><figcaption>Images of the same ground at the three levels, fed together into one network (example: InternImage-B, A→B). Bottom: a missing level is filled from the nearest one or masked.</figcaption></figure>
 <div class="sc"><a class="z" href="assets/table-missing.png" target="_blank" rel="noopener"><img src="assets/table-missing.png" alt="mIoU when one or two of the three levels are missing at test time"></a></div>
-<p class="note">Mean mIoU (%) at 0.475, 0.95 and 1.9 m, A→B, sliding-window inference. w/: one or two levels removed at random from half of the training samples; w/o: none removed; bold: the higher of the two. Masked: features of the missing level set to zero. Filled: the missing level resampled from the nearest level at hand.</p></div>
+<p class="note">Mean mIoU (%) at 0.475, 0.95 and 1.9 m, A→B, sliding-window inference. w/: one or two levels removed at random from half of the training samples; w/o: none removed; bold: the higher of the two. Masked: features of the missing level set to zero. Filled: the missing level resampled from the nearest level at hand.</p>
+</div>
 </section>
-<section id="s4" class="st"><div class="sh"><div><span class="no">Step 4</span><h2>Seams at tile edges, removed by a sliding window</h2>
+<section id="s4" class="st" data-view="s4"><div class="sh"><div><span class="no">Step 4</span><h2>Seams at tile edges, removed by a sliding window</h2>
 <p>A model cannot process the imagery of an entire region in a single pass, so predictions are made tile by tile and joined. When each tile is predicted independently, seams appear along the tile edges.</p></div><img class="pn" src="assets/step4.png" alt="Panel 4 of the workflow figure"></div>
 <p>The seam rate is the share of neighbouring pixel pairs across a tile edge that have the same label but are predicted as different classes. With overlapping sliding windows and no retraining, it fell from 36.3–49.9% to 1.0–2.4% (mean of the 15 methods under each condition). The mIoU increased in all 90 cases, but by only 0.86–2.15 percentage points on average for each condition, and hardly reflects this improvement.</p>
 <figure><a class="z" href="assets/fig10.jpg" target="_blank" rel="noopener"><img src="assets/fig10.jpg" alt="Seams in per-tile inference compared with sliding-window inference"></a><figcaption>Seams in per-tile inference compared with sliding-window inference (InternImage-B, A→B, 0.95 m). White gaps mark tile edges; the bottom row enlarges the boxed areas.</figcaption></figure>
 </section>
-<section id="s5" class="st"><div class="sh"><div><span class="no">Step 5</span><h2>Restore the whole map</h2>
+<section id="s5" class="st" data-view="s5"><div class="sh"><div><span class="no">Step 5</span><h2>Restore the whole map</h2>
 <p>Once the seams are reduced, the tiles are put back by position into a map of the entire region. Both regions are fully labelled, so the whole map can be compared with the human labels over the entire region, not only at sample points.</p></div><img class="pn" src="assets/step5.png" alt="Panel 5 of the workflow figure"></div>
 <figure><a class="z" href="assets/fig12.jpg" target="_blank" rel="noopener"><img src="assets/fig12.jpg" alt="Whole-region maps in both directions compared with the human labels"></a><figcaption>Whole-region maps restored in both transfer directions, compared with the human labels (InternImage-B, 0.95 m, sliding-window inference).</figcaption></figure>
 </section>
-<section id="s6" class="st"><div class="sh"><div><span class="no">Step 6</span><h2>Judge the whole map</h2>
+<section id="s6" class="st" data-view="s6"><div class="sh"><div><span class="no">Step 6</span><h2>Judge the whole map</h2>
 <p>Pixel-wise accuracy shows how many pixels are misclassified, not where. Two maps may score similarly although one has errors only along the edges of land-cover patches and the other has entire patches misclassified.</p></div><img class="pn" src="assets/step6.png" alt="Panel 6 of the workflow figure"></div>
-<div id="wmq"><h3>Whole-Map Quality (WMQ)</h3>
+<div class="tab" id="wmq" data-t="WMQ">
+<h3>Whole-Map Quality (WMQ)</h3>
 <p>The Whole-Map Quality (WMQ) score combines pixels, patches and layout to assess how plausible a map is as a whole. Maps whose patches lose one side and maps whose patches shrink evenly receive different WMQ scores, even with equally many misclassified pixels.</p>
 <figure><a class="z" href="assets/fig11.jpg" target="_blank" rel="noopener"><img src="assets/fig11.jpg" alt="Error types measured by WMQ, with an example of each"></a><figcaption>Error types measured by WMQ. Left: predicted map of Region B (InternImage-B, A→B, 1.9 m) and its score. Right: a clear example of each error type.</figcaption></figure>
+</div>
+<div class="tab" id="scores" data-t="Scores of 15 methods">
 <h3>WMQ of the 15 supervised methods</h3>
 <p>Under most conditions, the model with the highest mIoU was also among the leading models in WMQ, but not always. For B→A at 0.95 m and 1.9 m, DINOv3-L had the highest mIoU but was not among the leading models in WMQ. The two scores should be reported together. The program for calculating WMQ is given under <a href="#wmqcode">Calculate WMQ</a>.</p>
 <div class="sc"><a class="z" href="assets/table-wmq.png" target="_blank" rel="noopener"><img src="assets/table-wmq.png" alt="WMQ of the 15 supervised methods at three resolution levels and in two directions"></a></div>
-<p class="note">WMQ is the product of Pixels, Patches and Layout, each of which equals 1 when the map is identical to the labels, and is given as a percentage. In the figure above, the points lost are divided among the three by the logarithms of their factors. Bold: less than 1% lower (relative) than the best in the row. Sliding-window inference. Underlined: in bold in the mIoU table under “Comparing models”. †&nbsp;As in that table.</p></div>
-<div id="err"><h3>Where the errors are</h3>
+<p class="note">WMQ is the product of Pixels, Patches and Layout, each of which equals 1 when the map is identical to the labels, and is given as a percentage. In the figure under “WMQ”, the points lost are divided among the three by the logarithms of their factors. Bold: less than 1% lower (relative) than the best in the row. Sliding-window inference. Underlined: in bold in the mIoU table under “Comparing models”. †&nbsp;As in that table.</p>
+</div>
+<div class="tab" id="err" data-t="Where the errors are">
+<h3>Where the errors are</h3>
 <p>The complete labels include all class boundaries, so the distance from every misclassified pixel to the nearest boundary can be calculated over the entire region. At 0.95 m, pixels within 16 m of a class boundary accounted for about 60% of all pixels but about 80% of all errors (per-tile inference, the four methods in the figure).</p>
-<figure><a class="z" href="assets/fig13.jpg" target="_blank" rel="noopener"><img src="assets/fig13.jpg" alt="Errors near class boundaries and inside patches"></a><figcaption>Errors near class boundaries and inside patches (0.95 m). Maps: pixels misclassified by at least two of four methods (DeepLabV3+, SegFormer-B5, Swin-B and DINOv3-L). Bars: mean error rate of the four methods.</figcaption></figure></div>
-<h3>Back to labelling and training</h3>
+<figure><a class="z" href="assets/fig13.jpg" target="_blank" rel="noopener"><img src="assets/fig13.jpg" alt="Errors near class boundaries and inside patches"></a><figcaption>Errors near class boundaries and inside patches (0.95 m). Maps: pixels misclassified by at least two of four methods (DeepLabV3+, SegFormer-B5, Swin-B and DINOv3-L). Bars: mean error rate of the four methods.</figcaption></figure><h3>Back to labelling and training</h3>
 <p>Testing the map is, in essence, a test of whether the model is soundly designed. Here, rare classes and pixels near class boundaries were harder to classify. These difficulties are shared across models and hard to overcome by replacing the network alone. Such problems inform subsequent model design and show how the data should be improved. Better data, in turn, advance research on models.</p>
+</div>
 </section>
-<section id="use"><h2>Use it in your model</h2>
-<p>Each image and its label are a pair of files with the same name and the same size in pixels. They open with PIL, OpenCV, rasterio or tifffile, and the class below feeds them straight into a PyTorch model. Nothing has to be converted on disk.</p>
+<section id="use" data-view="use"><h2>Use it in your model</h2>
+<p>Each image and its label are a pair of files with the same name and the same size in pixels. They open with PIL, OpenCV, rasterio or tifffile, and the class under “Load the data” feeds them straight into a PyTorch model. Nothing has to be converted on disk.</p>
+<div class="tab" id="files" data-t="File format">
 <div class="sc f"><table class="kv"><tbody>
 <tr class="g"><td>Image</td><td>GeoTIFF, RGB, 8 bits per channel; 0 where there is no imagery</td></tr>
-<tr><td>Label</td><td>GeoTIFF, one band, 8 bits. The values are the <a href="#classes">class codes</a>, not 0–13, so the class below maps them to 0–13; 255 = no label, to be ignored. With OpenCV, read labels with <code>IMREAD_UNCHANGED</code>; images come as BGR</td></tr>
+<tr><td>Label</td><td>GeoTIFF, one band, 8 bits. The values are the <a href="#classes">class codes</a>, not 0–13, so the <code>LoessScape</code> class maps them to 0–13; 255 = no label, to be ignored. With OpenCV, read labels with <code>IMREAD_UNCHANGED</code>; images come as BGR</td></tr>
 <tr><td>Size</td><td>1024, 512 and 256 pixels at 0.475, 0.95 and 1.9 m; every tile covers 486.4 m × 486.4 m</td></tr>
 <tr><td>Split</td><td>Column <code>split</code> in <code>metadata/regionA_tiles.csv</code> and <code>regionB_tiles.csv</code>: train or val. The test set is the whole of the other region; the labels of both regions are needed to leave out the shared strip</td></tr>
 <tr><td>Position</td><td>Columns <code>ix</code> (eastwards) and <code>iy</code> (northwards). The same tile id is the same ground at all three levels and in both regions</td></tr>
 </tbody></table></div>
+</div>
+<div class="tab" id="load" data-t="Load the data">
 <h3>Load the data</h3>
 <pre>import numpy as np, pandas as pd, torch
 from pathlib import Path
@@ -215,6 +308,8 @@ class LoessScape(torch.utils.data.Dataset):
         # image scaled to 0-1; add the normalisation that your pre-trained weights expect
         return torch.from_numpy(image).permute(2, 0, 1) / 255, torch.from_numpy(label).long()</pre>
 <p class="dl"><a href="assets/loessscape.py" download>Download loessscape.py</a></p>
+</div>
+<div class="tab" id="predict" data-t="Train and test">
 <h3>Train in one region, test on the other</h3>
 <pre># "LoessScape" = the folder into which all archives were unpacked
 train = LoessScape("LoessScape", "A", "0.95", "train")
@@ -228,7 +323,9 @@ whole = np.full(((t.iy.max() - t.iy.min() + 1) * px, (t.ix.max() - t.ix.min() + 
 for i in range(len(test)):
     r, c = (t.iy.max() - t.iy[i]) * px, (t.ix[i] - t.ix.min()) * px      # iy counts northwards
     whole[r:r + px, c:c + px] = prediction[i]                # H x W, 0..13</pre>
-<p>Joining the predictions tile by tile leaves the seams shown in <a href="#s4">Step 4</a>. The mIoU and WMQ tables above use sliding windows instead: windows of the same size as the tiles, an overlap of one half and Gaussian weighting. Predicting tile by tile gives an mIoU about 1–2 percentage points lower on average.</p>
+<p>Joining the predictions tile by tile leaves the seams shown in <a href="#s4">Step 4</a>. The mIoU and WMQ tables on this site use sliding windows instead: windows of the same size as the tiles, an overlap of one half and Gaussian weighting. Predicting tile by tile gives an mIoU about 1–2 percentage points lower on average.</p>
+</div>
+<div class="tab" id="score" data-t="mIoU and WMQ">
 <h3>Calculate mIoU as in the paper</h3>
 <pre>m = np.zeros((14, 14), np.int64)                            # all pixels of the region together
 for i in range(len(test)):
@@ -262,6 +359,8 @@ print(100 * wmq_tiles(tiles)["WMQ"])</pre>
 <p>From the command line, with one predicted file per tile, named like the label file and holding class codes:</p>
 <pre>python wmq.py --data LoessScape --region B --level 0.95 --pred my_predictions --version both</pre>
 <p class="dl"><a href="assets/wmq.py" download>Download wmq.py</a></p>
+</div>
+<div class="tab" id="study" data-t="What you can study">
 <h3>What you can study</h3>
 <div class="sc"><table><thead><tr><th>Question</th><th>Data</th><th>Results to compare with</th></tr></thead><tbody>
 <tr><td>A new network or backbone</td><td>One level; A→B and B→A</td><td><a href="#bench">15 supervised methods</a></td></tr>
@@ -269,16 +368,17 @@ print(100 * wmq_tiles(tiles)["WMQ"])</pre>
 <tr><td>Domain adaptation</td><td>Labels of one region, images of both</td><td><a href="#uda">Six methods in both directions</a></td></tr>
 <tr><td>Joining tiles into a map</td><td>The whole of the other region</td><td><a href="#s4">Seam rate and mIoU</a></td></tr>
 <tr><td>Class boundaries and rare classes</td><td>The whole of the other region</td><td><a href="#err">Error rates near boundaries and inside patches</a></td></tr>
-<tr><td>Quality of the whole map</td><td>The whole map and its labels</td><td><a href="#wmq">WMQ of 15 methods</a></td></tr>
+<tr><td>Quality of the whole map</td><td>The whole map and its labels</td><td><a href="#scores">WMQ of 15 methods</a></td></tr>
 </tbody></table></div>
 <p class="note">Each level has its own labels, so predictions at one level are scored only against the labels of that level. To use the three levels together, match tiles by their id, not by row: Region B has one tile fewer at 1.9 m. Some tiles at the edge of a region have few labelled pixels; the column <code>valid_ratio</code> gives the share.</p>
+</div>
 </section>
-<section id="get"><h2>Download</h2>
+<section id="get" data-view="get"><h2>Download</h2>
 <p>The images, the labels and the tile tables are on Zenodo: <a href="https://doi.org/10.5281/zenodo.25781043">https://doi.org/10.5281/zenodo.25781043</a>. The images come as one archive per region and level, so you can download only the levels you need. The README there describes the files, the folder structure and the tile tables.</p>
 <p class="dl" style="margin:0 0 22px"><a href="https://doi.org/10.5281/zenodo.25781043">Download from Zenodo</a></p>
 <p>LoessScape is released under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> licence. The code (<code>loessscape.py</code> and <code>wmq.py</code>) is released under the same licence. The underlying base imagery is derived from Google satellite imagery and remains subject to the <a href="https://www.google.com/help/terms_maps/">Google Maps / Google Earth Terms of Service</a>.</p>
 </section>
-<section id="cite"><h2>Citation</h2>
+<section id="cite" data-view="cite"><h2>Citation</h2>
 <p>To cite the dataset:</p>
 <pre>@misc{wang2026loessscape,
   author    = {Wang, Junjie and others},
@@ -291,5 +391,44 @@ print(100 * wmq_tiles(tiles)["WMQ"])</pre>
 </section>
 </main>
 <footer><div class="w">Contact: Junjie Wang, <a href="mailto:jj_wang@stu.xidian.edu.cn">jj_wang@stu.xidian.edu.cn</a></div></footer>
+<script src="assets/steps.js" defer></script>
+<script>
+(()=>{
+const $=(q,r=document)=>[...r.querySelectorAll(q)],views=$('[data-view]'),nav=$('body>nav a');
+$('section[data-view]').forEach(s=>{
+  const t=$('.tab',s); if(!t.length)return;
+  const bar=document.createElement('div'); bar.className='tabs'; bar.setAttribute('role','group'); bar.setAttribute('aria-label','Parts of this page');
+  t.forEach(x=>{const a=document.createElement('a'); a.href='#'+x.id; a.textContent=x.dataset.t; bar.append(a);
+    const h=x.firstElementChild; if(h.tagName==='H3'&&h.textContent===x.dataset.t)h.hidden=true});
+  t[0].before(bar);
+});
+const steps=['Regions','Labels','Training','Seams','Whole map','Judging'],six=document.getElementById('loessscape-six'),route=document.getElementById('route');
+steps.forEach((t,i)=>{const p=document.createElement('p'); p.className='pg';
+  p.innerHTML=(i?`<a href="#s${i}">← ${i} ${steps[i-1]}</a>`:'')+(i<5?`<a href="#s${i+2}">${i+2} ${steps[i+1]} →</a>`:'<a href="#use">Use it in your model →</a>'); document.getElementById('s'+(i+1)).append(p)});
+let shown='';
+const top=e=>e.getBoundingClientRect().top,to=(e,smooth)=>scrollTo({top:scrollY+top(e)-76,behavior:smooth?'smooth':'instant'});
+function go(chosen){
+  const id=decodeURIComponent(location.hash.slice(1))||'home',el=document.getElementById(id),view=el?el.closest('[data-view]').dataset.view:'home';
+  const step=/^s\d$/.test(view)?view:'',page=step?'home':view,same=shown===view; shown=view;
+  views.forEach(x=>x.classList.toggle('on',x.dataset.view===page||x.dataset.view===step)); route.classList.toggle('chosen',!!step);
+  const mark=page==='home'&&(step||id==='route')?'route':page;
+  nav.forEach(a=>{if(a.hash==='#'+mark){a.setAttribute('aria-current','page'); const w=a.parentNode; w.scrollLeft=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current')});
+  const n=step?step[1]-1:-1; six.dataset.step=n; if(window.loessSteps)loessSteps(n);
+  const box=views.find(x=>x.dataset.view===view),tabs=$('.tab',box),tab=(el&&el.closest('.tab'))||tabs[0],bar=box.querySelector('.tabs');
+  tabs.forEach(x=>x.classList.toggle('on',x===tab)); $('.tabs a',box).forEach(a=>{if(tab&&a.hash==='#'+tab.id)a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current')});
+  if(el&&el.closest('.tab')&&el!==tab)to(el);                                  // a place inside a part
+  else if(el&&el===tab){if(!same||top(bar)<64||top(bar)>innerHeight-120)to(step||same?bar:box)}   // a part
+  else if(id==='route')to(route);
+  else if(!step)scrollTo({top:0,behavior:'instant'});
+  else if(chosen!==true)to(six);                                               // a step, from a link
+  else if(top(six)<64||top(box)>innerHeight-180)to(six,true);                  // a step, from the animation
+}
+six.addEventListener('choosestep',e=>{const h='#s'+e.detail; if(h!==location.hash)history.pushState(null,'',h); go(true)});
+addEventListener('load',()=>{if(location.hash)go()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault(); if(a.hash!==location.hash)history.pushState(null,'',a.hash); go()});
+addEventListener('hashchange',()=>go()); if('scrollRestoration' in history)history.scrollRestoration='manual'; go();
+})();
+</script>
 </body>
 </html>
