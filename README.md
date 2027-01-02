@@ -1,6 +1,6 @@
 # LoessScape: A Two-Region, Three-Resolution Land-Cover Dataset
 
-**[Homepage](https://anyun-hy.github.io/LoessScape/)** · **[Download from Zenodo](https://doi.org/10.5281/zenodo.25781043)** · **[Use it in your model](https://anyun-hy.github.io/LoessScape/#use)**
+**[Homepage](https://anyun-hy.github.io/LoessScape/)** · **[Paper (preprint)](https://doi.org/10.31223/X55245)** · **[Download from Zenodo](https://doi.org/10.5281/zenodo.25781043)** · **[Use it in your model](https://anyun-hy.github.io/LoessScape/#use)**
 
 LoessScape is a dataset for land-use and land-cover segmentation. It covers two complete, fully labelled regions of loess
 hills and gullies, about 2,085 and 521 km², each serving as the unseen region for the other. Each region was labelled by
@@ -44,6 +44,21 @@ Google satellite imagery and remains subject to the
 [Google Maps / Google Earth Terms of Service](https://www.google.com/help/terms_maps/).
 
 ## Citation
+
+The paper (preprint, not yet peer reviewed):
+
+```bibtex
+@misc{wang2027loessscape,
+  author    = {Wang, Junjie and Jiang, Ping and Liu, Gang and Wang, Quan and Liu, Hanye and Xu, Lihui and Liu, Sijun and Lei, Xin},
+  title     = {{LoessScape}: A Two-Region, Three-Resolution Land-Cover Dataset Linking Model Training to Complete Maps of Unseen Regions},
+  year      = {2027},
+  publisher = {EarthArXiv},
+  note      = {Preprint},
+  doi       = {10.31223/X55245}
+}
+```
+
+The dataset:
 
 ```bibtex
 @misc{wang2026loessscape,

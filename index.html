@@ -81,7 +81,7 @@ body>nav a[aria-current]{color:var(--blue);border-bottom-color:var(--blue)}
 <header id="top" data-view="home"><div class="w">
 <h1>LoessScape: A Two-Region, Three-Resolution Land-Cover Dataset Linking Model Training to Complete Maps of Unseen Regions</h1>
 <p class="au">Junjie Wang, Ping Jiang, Gang Liu, Quan Wang, Hanye Liu, Lihui Xu, Sijun Liu, Xin Lei</p>
-<div class="bt"><a href="https://doi.org/10.5281/zenodo.25781043">Download the dataset</a><!-- <a href="PREPRINT-LINK">Read the paper</a> --><a href="#use">Use it in your model</a><a href="https://github.com/anyun-hy/LoessScape">GitHub</a><a href="#cite">Cite</a></div>
+<div class="bt"><a href="https://doi.org/10.5281/zenodo.25781043">Download the dataset</a><a href="https://doi.org/10.31223/X55245">Read the paper</a><a href="#use">Use it in your model</a><a href="https://github.com/anyun-hy/LoessScape">GitHub</a><a href="#cite">Cite</a></div>
 <p>Remote sensing segmentation models are often applied to unseen regions not used in training, possibly at a different image resolution. However, the annotation workload and limited reference data restrict many datasets to small, scattered images, and predictions on them cannot be assembled into complete maps. LoessScape is a dataset of two fully labelled regions of loess hills and gullies, one large and one small, each serving as the unseen region for the other. Predictions on image tiles can be reassembled by position into a map of the entire region and compared with the labels.</p>
 </div></header>
 <main class="w">
@@ -379,6 +379,15 @@ print(100 * wmq_tiles(tiles)["WMQ"])</pre>
 <p>LoessScape is released under the <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> licence. The code (<code>loessscape.py</code> and <code>wmq.py</code>) is released under the same licence. The underlying base imagery is derived from Google satellite imagery and remains subject to the <a href="https://www.google.com/help/terms_maps/">Google Maps / Google Earth Terms of Service</a>.</p>
 </section>
 <section id="cite" data-view="cite"><h2>Citation</h2>
+<p>To cite the paper (preprint, not yet peer reviewed):</p>
+<pre>@misc{wang2027loessscape,
+  author    = {Wang, Junjie and Jiang, Ping and Liu, Gang and Wang, Quan and Liu, Hanye and Xu, Lihui and Liu, Sijun and Lei, Xin},
+  title     = {{LoessScape}: A Two-Region, Three-Resolution Land-Cover Dataset Linking Model Training to Complete Maps of Unseen Regions},
+  year      = {2027},
+  publisher = {EarthArXiv},
+  note      = {Preprint},
+  doi       = {10.31223/X55245}
+}</pre>
 <p>To cite the dataset:</p>
 <pre>@misc{wang2026loessscape,
   author    = {Wang, Junjie and others},
